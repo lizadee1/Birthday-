@@ -1,0 +1,70 @@
+<script>
+// RIBBONS
+const ribbonContainer = document.getElementById('ribbons');
+const goldShades = ['#C9A84C','#E8C97A','#8B6914','#F0D080','#fff'];
+
+for (let i = 0; i < 35; i++) {
+  const r = document.createElement('div');
+  r.classList.add('ribbon-piece');
+  r.style.left = Math.random() * 100 + 'vw';
+  r.style.width = (Math.random() * 6 + 2) + 'px';
+  r.style.height = (Math.random() * 20 + 10) + 'px';
+  r.style.background = goldShades[Math.floor(Math.random() * goldShades.length)];
+  r.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  r.style.animationDelay = Math.random() * 2 + 's';
+  ribbonContainer.appendChild(r);
+}
+
+// SPLASH ENTER
+function enterSite() {
+  document.getElementById('splash').classList.add('fade-out');
+
+  setTimeout(() => {
+    document.getElementById('splash').style.display = 'none';
+    document.getElementById('site').classList.add('visible');
+    updateSlide(0);
+  }, 1000);
+}
+
+// SLIDES
+let currentSlide = 0;
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+
+function updateSlide(index) {
+  slides.forEach((s, i) => {
+    s.classList.remove('active');
+    if (i === index) s.classList.add('active');
+  });
+
+  document.getElementById('navCount').textContent = `${index}/${totalSlides}`;
+  document.getElementById('prevBtn').disabled = index === 0;
+  document.getElementById('nextBtn').disabled = index === totalSlides - 1;
+
+  // Show final message after last slide
+  const messageSection = document.getElementById('message-section');
+  if (index === totalSlides - 1) {
+    setTimeout(() => {
+      messageSection.classList.add('visible');
+    }, 800);
+  }
+}
+
+function navigate(dir) {
+  currentSlide += dir;
+
+  if (currentSlide < 0) currentSlide = 0;
+  if (currentSlide >= totalSlides) currentSlide = totalSlides - 1;
+
+  updateSlide(currentSlide);
+}
+
+// PROGRESS BAR
+window.addEventListener('scroll', () => {
+  const scrollTop = window.scrollY;
+  const docHeight = document.body.scrollHeight - window.innerHeight;
+  const progress = (scrollTop / docHeight) * 100;
+
+  document.getElementById('progressBar').style.width = progress + '%';
+});
+</script>
